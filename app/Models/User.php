@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -23,6 +24,16 @@ class User extends Authenticatable
         'email',
         'mobile',
         'role',
+        'activation_completed',
+        'otp_code',
+        'otp_expires_at',
+        'otp_verified_at',
+        'province',
+        'city_municipality',
+        'barangay',
+        'middle_name',
+        'suffix',
+        'religion',
         'password',
     ];
 
@@ -34,6 +45,7 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'otp_code',
     ];
 
     /**
@@ -46,6 +58,14 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'activation_completed' => 'boolean',
+            'otp_expires_at' => 'datetime',
+            'otp_verified_at' => 'datetime',
         ];
+    }
+
+    public function officialActivationProfile(): HasOne
+    {
+        return $this->hasOne(OfficialActivationProfile::class);
     }
 }
